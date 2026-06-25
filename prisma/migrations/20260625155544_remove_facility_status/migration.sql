@@ -1,8 +1,9 @@
 /*
   Warnings:
 
-  - You are about to drop the column `status` on the `facility` table. All the data in the column will be lost.
+  - You are about to drop the column `status` on the `Facility` table. All the data in the column will be lost.
 
 */
+
 -- AlterTable
-ALTER TABLE `facility` DROP COLUMN `status`;
+ALTER TABLE `Facility` DROP COLUMN `status`;

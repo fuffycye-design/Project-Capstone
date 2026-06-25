@@ -1,2 +1,2 @@
 -- AlterTable
-ALTER TABLE `schedule` MODIFY `date` VARCHAR(191) NOT NULL;
+ALTER TABLE `Schedule` MODIFY `date` VARCHAR(191) NOT NULL;

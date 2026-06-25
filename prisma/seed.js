@@ -66,16 +66,15 @@ async function main() {
 
   // Booking
   await prisma.booking.create({
-    data: {
-      userId: user.id,
-      facilityId: facility1.id,
-      bookingDate: new Date(),
-      startTime: "08:00",
-      endTime: "10:00",
-      purpose: "Praktikum Pemrograman",
-      status: "approved",
-    },
-  });
+  data: {
+    userId: user.id,
+    facilityId: facility1.id,
+    bookingDate: new Date(),
+    startTime: "08:00",
+    endTime: "10:00",
+    purpose: "Praktikum Pemrograman",
+  },
+});
 
   // Report
   await prisma.report.create({

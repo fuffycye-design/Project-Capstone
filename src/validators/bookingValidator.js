@@ -1,6 +1,11 @@
 const { z } = require("zod");
 
 const bookingSchema = z.object({
+  userId: z
+    .number()
+    .int()
+    .positive("User ID tidak valid"),
+
   facilityId: z
     .number()
     .int()

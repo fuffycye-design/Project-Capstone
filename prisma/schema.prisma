@@ -15,7 +15,6 @@ model Booking {
   startTime   String
   endTime     String
   purpose     String
-  status      String
   createdAt   DateTime @default(now())
 
   facility Facility @relation(fields: [facilityId], references: [id])

@@ -51,6 +51,13 @@ const getBookingById = async (req, res) => {
       },
     });
 
+    if (!booking) {
+      return res.status(404).json({
+        success: false,
+        message: "Booking tidak ditemukan",
+      });
+    }
+
     res.json({
       success: true,
       data: booking,
@@ -74,7 +81,6 @@ const createBooking = async (req, res) => {
       startTime,
       endTime,
       purpose,
-      status,
     } = validatedData;
 
     const booking = await prisma.booking.create({
@@ -85,7 +91,6 @@ const createBooking = async (req, res) => {
         startTime,
         endTime,
         purpose,
-        status,
       },
     });
 
