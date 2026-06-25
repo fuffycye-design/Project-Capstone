@@ -1,0 +1,297 @@
+openapi: 3.0.3
+info:
+  title: Smart Campus Facility API
+  version: 1.0.0
+  description: API untuk manajemen fasilitas kampus (auth, categories, facilities, bookings, reports, schedules)
+
+servers:
+  - url: http://localhost:3000/api
+
+tags:
+  - name: Auth
+  - name: Categories
+  - name: Facilities
+  - name: Bookings
+  - name: Reports
+  - name: Schedules
+
+paths:
+
+  # ================= AUTH =================
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register user baru
+      description: Membuat akun user baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name:
+                  type: string
+                  example: John Doe
+                email:
+                  type: string
+                  example: john@mail.com
+                password:
+                  type: string
+                  example: 123456
+      responses:
+        "201":
+          description: Register success
+          content:
+            application/json:
+              example:
+                message: User berhasil didaftarkan
+        "400":
+          description: Bad request
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login user
+      description: Login berhasil akan mengembalikan token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  example: john@mail.com
+                password:
+                  type: string
+                  example: 123456
+      responses:
+        "200":
+          description: Login success
+          content:
+            application/json:
+              example:
+                message: Login success
+                token: jwt_token_example
+        "401":
+          description: Unauthorized
+
+  # ================= CATEGORIES =================
+  /categories:
+    get:
+      tags: [Categories]
+      summary: Ambil semua kategori
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                data: []
+
+    post:
+      tags: [Categories]
+      summary: Tambah kategori
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+                  example: Ruangan Kelas
+      responses:
+        "201":
+          description: Created
+
+  /categories/{id}:
+    put:
+      tags: [Categories]
+      summary: Update kategori
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Updated
+
+    delete:
+      tags: [Categories]
+      summary: Hapus kategori
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Deleted
+
+  # ================= FACILITIES =================
+  /facilities:
+    get:
+      tags: [Facilities]
+      summary: Ambil semua fasilitas
+      responses:
+        "200":
+          description: Success
+
+    post:
+      tags: [Facilities]
+      summary: Tambah fasilitas
+      responses:
+        "201":
+          description: Created
+
+  /facilities/{id}:
+    get:
+      tags: [Facilities]
+      summary: Detail fasilitas
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+
+    put:
+      tags: [Facilities]
+      summary: Update fasilitas
+      responses:
+        "200":
+          description: Updated
+
+    delete:
+      tags: [Facilities]
+      summary: Hapus fasilitas
+      responses:
+        "200":
+          description: Deleted
+
+  # ================= BOOKINGS =================
+  /bookings:
+    get:
+      tags: [Bookings]
+      summary: Ambil semua booking
+      responses:
+        "200":
+          description: Success
+
+    post:
+      tags: [Bookings]
+      summary: Buat booking baru
+      responses:
+        "201":
+          description: Created
+
+  /bookings/{id}:
+    get:
+      tags: [Bookings]
+      summary: Detail booking
+      responses:
+        "200":
+          description: Success
+
+    put:
+      tags: [Bookings]
+      summary: Update booking
+      responses:
+        "200":
+          description: Updated
+
+    delete:
+      tags: [Bookings]
+      summary: Hapus booking
+      responses:
+        "200":
+          description: Deleted
+
+  # ================= REPORTS =================
+  /reports:
+    get:
+      tags: [Reports]
+      summary: Ambil semua report
+      responses:
+        "200":
+          description: Success
+
+    post:
+      tags: [Reports]
+      summary: Buat report
+      responses:
+        "201":
+          description: Created
+
+  /reports/{id}:
+    get:
+      tags: [Reports]
+      summary: Detail report
+      responses:
+        "200":
+          description: Success
+
+    put:
+      tags: [Reports]
+      summary: Update report
+      responses:
+        "200":
+          description: Updated
+
+    delete:
+      tags: [Reports]
+      summary: Hapus report
+      responses:
+        "200":
+          description: Deleted
+
+  # ================= SCHEDULES =================
+  /schedules:
+    get:
+      tags: [Schedules]
+      summary: Ambil semua schedule
+      responses:
+        "200":
+          description: Success
+
+    post:
+      tags: [Schedules]
+      summary: Tambah schedule
+      responses:
+        "201":
+          description: Created
+
+  /schedules/{id}:
+    get:
+      tags: [Schedules]
+      summary: Detail schedule
+      responses:
+        "200":
+          description: Success
+
+    put:
+      tags: [Schedules]
+      summary: Update schedule
+      responses:
+        "200":
+          description: Updated
+
+    delete:
+      tags: [Schedules]
+      summary: Hapus schedule
+      responses:
+        "200":
+          description: Deleted

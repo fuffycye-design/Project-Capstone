@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  facilityId  Int
+  bookingDate DateTime
+  startTime   String
+  endTime     String
+  purpose     String
+  status      String
+  createdAt   DateTime @default(now())
+
+  facility Facility @relation(fields: [facilityId], references: [id])
+  user     User     @relation(fields: [userId], references: [id])
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+
+  facilities Facility[]
+}
+
+model Facility {
+  id          Int      @id @default(autoincrement())
+  categoryId  Int
+  name        String
+  location    String
+  description String
+  createdAt   DateTime @default(now())
+
+  category  Category   @relation(fields: [categoryId], references: [id])
+  bookings  Booking[]
+  reports   Report[]
+  schedules Schedule[]
+}
+
+model Report {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  facilityId  Int
+  description String
+  status      String
+  createdAt   DateTime @default(now())
+
+  facility Facility @relation(fields: [facilityId], references: [id])
+  user     User     @relation(fields: [userId], references: [id])
+}
+
+model Schedule {
+  id         Int      @id @default(autoincrement())
+  facilityId Int
+  date       String
+  startTime  String
+  endTime    String
+  status     String
+  createdAt  DateTime @default(now())
+
+  facility Facility @relation(fields: [facilityId], references: [id])
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String
+  createdAt DateTime @default(now())
+
+  bookings Booking[]
+  reports  Report[]
+}
